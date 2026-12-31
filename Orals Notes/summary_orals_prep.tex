@@ -133,7 +133,7 @@ textwidth=0.7in        % Sets note width slightly smaller than the 1-inch margin
 	\section{Global Regularity for Subcritical Equations} 
 	For some nonlinear equations, however, we can say something about global-in-time solutions. In particular, for a toy model, we considered nonlinear wave equations of the form $\Box\phi = |\phi|^{p - 1}\phi$ for some $p \geq 2$. In this case, we showed that we have a conserved quantity, namely 
 	\begin{equation*}
-		E(t) =\frac{1}{2}\int_{\mathbb{R}^{n}}(\partial_{t}\phi)^{2} + (\nabla \cdot \phi)^{2} + \frac{1}{p + 1}|\phi|^{p + 1}\;dx. 
+		E(t) =\frac{1}{2}\int_{\mathbb{R}^{n}}(\partial_{t}\phi)^{2} + \left(\sum_{1}^{n}\partial_{i}\phi\right)^{2} + \frac{1}{p + 1}|\phi|^{p + 1}\;dx. 
 	\end{equation*} 
 	We also saw that these equations are invariant under certain scaling operations (like $\phi_{\lambda} = \lambda^{\frac{2}{p - 1}}\phi(\lambda t, \lambda x)$). The idea behind looking at scaled solutions is the following: finite-time blow-up solutions look roughly like this: 
 	\begin{figure}[h!]

@@ -2054,7 +2054,6 @@ The key result is the following: for all $n \geq 2$, solutions to (\ref{eq:clwp}
 \subsection{Solutions to the Linear Wave Equation (Variable Coefficients)} \label{subsec:sol_lin_varco}
 In this subsection, we continue studying the (non)homogeneous linear wave equation with \textit{variable} coefficients \cite{Luk}. Consider again the equation (\ref{eq:clwp_ncc}), 
 \begin{equation*}
-	\left\{
 	\begin{alignedat}{1}
 		&\partial_{\alpha}(a^{\alpha\beta}\partial_{\beta}\phi) = F \\
 		&(\phi, \partial_{t}\phi)\upharpoonright_{\{t = 0\}} = (\phi_{0}, \phi_{1}) \in H^{k}(\mathbb{R}^{n}) \times H^{k - 1}(\mathbb{R}^{n}), 
@@ -3043,6 +3042,189 @@ Thus, using these results, we finally have our main theorem,
 	Then for every $R > 0$, there exists $\epsilon_{0} = \epsilon_{0}(R) > 0$ sufficiently small such that if $\epsilon \leq \epsilon_{0}$, the unique solution remains smooth for all time. 
 \end{theorem}  
 
+
+\subsection{Dispersion Revisited}
+
+
+\subsubsection{Symmetric Hyperbolic Systems}
+Consider the linear homogeneous wave equation, $\Box \phi = 0$, on $\mathbb{R}^{1 + 1}$. Given standard coordinates $(t, x)$ on this spacetime, then we can write this equation in the form 
+\begin{equation*}
+	-\partial_{t}^{2}\phi + \partial_{x}^{2}\phi = 0. 
+\end{equation*}
+Let $u_{1} = \partial_{t}\phi$ and $u_{2} = \partial_{x}\phi$. Then we can conveniently write the wave equation in the following form, 
+\begin{equation*}
+	-\begin{pmatrix} 1 & 0 \\ 0 & 1\end{pmatrix}\partial_{t}\begin{pmatrix} u_{1} \\ u_{2} \end{pmatrix} + \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\partial_{x}\begin{pmatrix} u_{1} \\ u_{2} \end{pmatrix} = 0 \iff A_{0}\partial_{t}u + A_{1}\partial_{x}u = 0, 
+\end{equation*}
+where we denote $u(t, x) = (u_{1}(t, x) \quad u_{2}(t, x))^{\top}$. Here we note that both $A_{0}$ and $A_{1}$ are Hermitian and symmetric. Thus this motivates the following definition of a general \textit{symmetric hyperbolic PDE}. 
+\begin{definition}[Symmetric Hyperbolic PDE]
+	An operator $L$ on some real function space $X(\mathbb{R}^{1 + d})$ is said to be \textbf{symmetric hyperbolic} if $L$ is of the form, 
+	\begin{equation}
+		L \coloneqq A_{0} + \sum_{1}^{d}A_{j}\partial_{x_{j}}, 
+	\end{equation}
+	where each $A_{j}$ is a Hermitian symmetric matrix. 
+\end{definition}
+The reason we require the coefficient matrices to be Hermitian symmetric is so that we can get \textit{energy} conservation laws (recall that if each $A_{j}$ is Hermitian symmetric, then the operator $\exp(-it\sum_{j}A_{j}\xi_{j})$ is unitary. In the format written above, the coefficient matrices are assumed constant (indeed, the coefficient matrices in the $\mathbb{R}^{1 + d}$ wave equation are also constant). We can generalize this definition to allow for variable coefficients as follows: 
+\begin{definition}[Variable Coefficient Symmetric Hyperbolic PDE]
+	An operator $L(y,\partial)$ on some function space $X(\mathbb{R}^{1 +d})$, where $y = (y_{0}, y_{1}, \ldots, y_{d}) \coloneqq (t, x_{1}, \ldots, x_{d})$ is said to be a \textbf{variable-coefficient symmetric hyperbolic operator} if it is of the form 
+	\begin{equation}
+		L(y,\partial) \coloneqq \sum_{\mu= 0}^{d}A_{\mu}(y)\frac{\partial}{\partial y_{\mu}} + B(y), 
+		\label{eq:var_coeff_symhyp}
+	\end{equation}
+	where 
+	\begin{enumerate}[itemsep =-2.5pt,label = (\roman{*})]
+		\item $A_{\mu}$ and $B$ have uniformly bounded derivatives; i.e., for all multiindices $\alpha$, 
+		\begin{equation*}
+			\sup_{y \in \mathbb{R}^{d}}\norm{\partial^{\alpha}_{\mu}(A_{\mu}(y), B(y)} < \infty, 
+		\end{equation*}
+		\item $A_{\mu}$ are Hermitian symmetric matrix-valued functions, 
+		\item $A_{0}$ is strictly positive; i.e., there exists some $c > 0$ such that $A_{0}(y) \geq cI$ for all $y$. 
+	\end{enumerate}
+\end{definition}
+
+As noted above, what Hermitian symmetricity allows us to do is to write the following energy estimate. 
+
+\begin{theorem}[Sobolev Energy Estimate]
+	Let $L$ be a variable-coefficient symmetric hyperbolic operator. Then for every $s \in \mathbb{R}$, there exists some constant $C= C(s, L)$ such that for all $t \geq 0$, and for all $u \in C^{1}(\mathbb{R}; H^{s}(\mathbb{R}^{d})) \cap C(\mathbb{R}; H^{s + 1}(\mathbb{R}^{d}))$, 
+	\begin{equation}
+		\norm{u(t)}_{H^{s}(\mathbb{R}^{d})} \lesssim e^{Ct}\norm{u(0)}_{H^{s}(\mathbb{R}^{d})} + \int_{0}^{t}e^{C(t - \sigma)}\norm{Lu(\sigma)}_{H^{s}(\mathbb{R}^{d})}\;d\sigma. 
+	\end{equation}
+\end{theorem}
+
+\subsubsection{Principal Symbols of Operators}
+
+So far, our results followed immediately by just looking at the operators without actually proving existence of solutions (viz. these results are called \textit{a priori estimates}). We can do much more. We introduce the \textit{principal symbol} of a symmetric hyperbolic partial differential operator as follows. 
+\begin{definition}[Principal Symbol]
+	Let $L(y, \partial)$ be a (either constant- or variable-coefficient) symmetric hyperbolic partial differential operator. Then the \textbf{principal symbol}, $L_{1}(y,\partial)$ of $L$ is defined to be the operator 
+	\begin{equation}
+		L_{1}(y, \eta) \coloneqq \sum_{\mu}A_{\mu}(y)\eta_{\mu} = A_{0}(y)\tau + \sum_{j}A_{j}(y)\xi_{j}, 
+	\end{equation}
+	where $\eta$ are the dual variables to $(t, x)$, obtained by dropping the $\partial_{\mu}$ and replacing them with $\eta_{\mu}$, where $\eta = (\tau, \xi_{1}, \ldots, \xi_{d})$. $L_{1}(y,\partial)$ is a matrix-valued function of $(y, \eta)$. 
+\end{definition}
+
+For example, the principal symbol of the wave operator $\Box_{1 + 1}$ is given by 
+\begin{equation*}
+	L_{1}(y,\partial) = -I_{2 \times 2}\tau + \begin{pmatrix}0 & 1 \\ 1 & 0 \end{pmatrix}\xi = \begin{pmatrix} -\tau & \xi \\ \xi & -\tau \end{pmatrix}. 
+\end{equation*}
+By definition, it follows that the principal symbol is well-defined on the cotangent bundle. Then we define the \textit{characteristic symbol/polynomial} as the following. 
+\begin{definition}[Characteristic Symbol]
+	Let $L(y,\partial)$ be a symmetric hyperbolic partial differential operator as above. Then the \textbf{characteristic symbol} or \textbf{polynomial} of $L$ is defined to be the determinant of the principal symbol: 
+	\begin{equation}
+		p(y,\eta) \coloneqq \det{L_{1}(y,\eta)}. 
+	\end{equation}
+\end{definition}
+For the wave operator on $\mathbb{R}^{1 +1}$, it then follows that the characteristic polynomial is precisely $p(y,\eta) = \tau^{2} - \xi^{2}$. Since this is a polynomial, one can consider what the solutions to the characteristic symbol represent. We make the following definition. 
+
+\begin{definition}[Characteristic Variety]
+	Let $L$ be a symmetric hyperbolic partial differential operator in the sense of (\ref{eq:var_coeff_symhyp}), and let $p(y,\eta)$ denote its characteristic symbol. Then the \textbf{characteristic variety} of $L$, denoted by $\operatorname{char}(L)$, is defined to be the set of all pairs $(y, \eta) \in \mathbb{R}^{1 + d} \times (\mathbb{R}^{d}\setminus \{0\})$ such that $p(y,\eta) = 0$.  
+\end{definition}
+
+Note that an \textit{algebraic variety} in mathematics just denotes the set of solutions to a system of polynomial equations; in our case, the \textit{characteristic} variety denotes the set of solutions to the characteristic symbol. For symmetric hyperbolic systems, the characteristic variety is special in the sense that it defines three disjoint regions in $\mathbb{R}^{1 + d}_{\eta}$: (i) $p(y,\eta) > 0$, (ii) $p(y, \eta) = 0$ (i.e., the characteristic variety itself), and (iii) $p(y, \eta) < 0$. Then we make the following definition. 
+\begin{definition}[Forward Timelike Directions]
+	For a symmetric hyperbolic operator $L$, the cone of forward timelike directions is defined to be the open subset 
+	\begin{equation}
+		\mathcal{T}(y) \coloneqq \{\eta: p(y,\eta) > 0\}. 
+	\end{equation}
+\end{definition}
+For instance, consider the linear wave operator $\Box_{1 + 2}$. Then the characteristic symbol is $p(y, \eta) = \tau^2 - |\xi|^{2}$, where now $\xi = (\xi_{1}, \xi_{2})$, and the characteristic variety is the cone $\{\tau = \pm |\xi|\} \subset \mathbb{R}^{3}_{\eta}$. Thus we divide $\mathbb{R}^{3}_{\eta}$ into the three disjoint regions depicted in Figure \ref{fig:light_cone}. 
+
+\begin{figure}[ht!]
+	\centering
+	\begin{tikzpicture}
+		\draw[fill=black!5,-,dashed] (-7.46,-2) -- (-0.54,2) -- (7.46,2) -- (0.54,-2) -- cycle; 
+		\draw (6.8,2) node[anchor = north east]{$\boldsymbol\xi$};
+		\draw[<->] (-4,0) -- (4,0); \draw[<->] (0,-4) -- (0,4) node[anchor=south east]{$\boldsymbol\tau$}; \draw[<->] (-3.46,-2) -- (3.46,2); 
+		\draw[-,blue,thick] (-3,-3) -- (3,3); 
+		\draw[-,blue,thick] (-3,3) -- (3,-3); 
+		\draw[-,blue,thick] (3,3) arc[start angle = 0, end angle = 360, x radius = 3, y radius = 0.45];
+		\draw[-,blue,thick] (3,-3) arc[start angle = 0, end angle = -180, x radius = 3, y radius = 0.45]; 
+		\draw[-,blue,thick, dashed] (3,-3) arc[start angle = 0, end angle = 180, x radius = 3, y radius = 0.45]; 
+		\draw (1,3) node{(I)}; \draw (2,2) node[anchor=south east]{(II)}; 
+		\draw (1,-3) node{(III)}; 
+	\end{tikzpicture}
+	\caption{The three regions of spacetime; (I) corresponds to the forward timelike directions, (II) corresponds to the characteristic cone (\textit{lightlike}), and (III) corresponds to the \textit{backward} timelike directions.}
+	\label{fig:light_cone}
+\end{figure}
+
+In general, we can also consider cases when $A_{0}^{-1/2}A_{1}A_{0}^{-1/2}$ have distinct eigenvalues, $\lambda_{1} < \dotsm < \lambda_{N}$ in nondecreasing order. Then the characteristic variety of $L$ is the union of the following lines, 
+\begin{equation*}
+	\operatorname{char}(L) = \bigcup_{j}\{\eta: \tau + \lambda_{j}\xi= 0\}. 
+\end{equation*}
+Then the method of characteristics tells us that the \textit{rays of propagation} are precisely given by the rays $x = \lambda_{j}t + c$, that the velocity vectors for these rays is orthogonal to the lines contained in the characteristic variety. 
+
+\subsubsection{Principal Symbols and Dispersive Estimates}
+
+We have seen some examples of dispersive estimates already in the previous sections. For instance, solutions to the linear homogeneous wave equation decay in time as roughly $O(t^{-\frac{d - 1}{2}})$. We previously attributed this to energy conservation laws and a growth in the support of a solution to the equation. Now, the principal symbols offer a different perspective. In particular, we want to think about the (principle) curvature of the characteristic variety set. We begin with a few examples. 
+
+\begin{example}[Translating Modes]
+	Consider the symmetric hyperbolic operator, 
+	\begin{equation*}
+		L \coloneqq I\partial_{t} + \begin{pmatrix} 1 & 0 \\ 0 & -1\end{pmatrix}\partial_{x} 
+	\end{equation*}
+	on a function space $X(\mathbb{R})$. Then solutions to the equation $Lu = 0$ are pure translating modes with characteristic variety consisting of the lines $\tau = \pm \epsilon$ (so that the variety is not curved). 
+\end{example}
+\begin{example}[Solution with Decay]
+	Consider the symmetric hyperbolic operator, 
+	\begin{equation*}
+		L \coloneqq I\partial_{t} + \begin{pmatrix}1 & 0 \\ 0 & -1\end{pmatrix}\partial_{1} + \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\partial_{2} 
+	\end{equation*}
+	on some function space $X(\mathbb{R}^{2})$. Then we compute the principal symbol to be $p(y,\eta) = \tau^{2} - |\xi|^{2}$, the graph of which is a cone in $\mathbb{R}^{3}$. The cone has a nonvanishing principal curvature direction. On the other hand, we note that solutions to $Lu = 0$ for compactly supported smooth initial data decay in the $L^{\infty}$ norm at the rate $t^{-1/2}$. 
+\end{example}
+
+To understand the connection between nonvanishing principal curvature and dispersion, we must look at the group velocities. When the characteristic variety has at least one nonvanishing principal curvature direction, the group velocity vectors of the solution point in different directions so that the solution spreads out in these directions. Then the energy estimates from the first section imply that the $L^{\infty}$ norm of the solutions must necessarily decay in time. To make this argument more precise, the variation in the group velocities is given by the matrix of second order derivatives, $\nabla_{\xi}^{2}\tau$\footnote{This is because the group velocity is given exactly by the operator $-\nabla_{\xi}\tau(\xi)$.}. By an exercise from Folland, the operator $\nabla_{\xi}\tau$ is a homogeneous operator of degree 0, so that $\xi\in \ker(\nabla_{\xi}^{2}\tau)$. But since $\nabla_{\xi}^{2}\tau$ is a $d \times d$ matrix with nontrivial kernel, the rank-nullity theorem tells us that $\operatorname{rank}(\nabla_{\xi}^{2}\tau) \leq d - 1$; the larger the rank, the greater the dispersion since $\tau$ bends in more independent directions in $\mathbb{R}^{d}_{\xi}$. 
+\begin{example}[Maximal Dispersion for the d'Alembert Operator]
+	Consider the d'Alembertian operator, $\Box_{1 + d}$ on $\mathbb{R}^{1 + d}$. We showed above that the characteristic variety is the graph of $\tau(\xi) = \pm|\xi|$, which is a cone in $\mathbb{R}^{d + 1}$. Then we compute, 
+	\begin{equation*}
+		\nabla_{\xi}^{2}\tau = \pm \frac{1}{|\xi|}\left(I_{d \times d}  - \frac{\xi\xi^{\top}}{|\xi|^{2}}\right). 
+	\end{equation*}
+	But the operator inside the parentheses is identically the projection operator of $\mathbb{R}^{d}$ onto a $(d -1)$-dimensional hypersurface. Thus $\operatorname{rank}(\nabla_{\xi}^{2}\tau) = d - 1$. Since the rank is maximal, solutions to $\Box_{1 + d}u = 0$ experience maximal dispersion ($\sim O(t^{-\frac{d-1}{2}})$). 
+\end{example}
+
+Thus another perspective on dispersion seems to somehow suggest that the absence of hyperplanes in the characteristic variety forces a decay in the $L^{\infty}$ norm of the solutions. Thus to analyze this in greater detail, we must do some \textit{spectral decomposition analysis} of solutions. 
+
+\paragraph{Spectral Decomposition}
+
+To understand the symmetric hyperbolic operator $L$, we want to try to decompose solutions $u$ to $Lu = 0$ into simpler waves for which we can say definitive statements about with regards to propagation and dispersion. Thus we introduce the notion of good and bad wave numbers. 
+\begin{definition}[Good and Bad Wave Numbers]
+	$ $\newline\vspace{-0.6cm}
+	\begin{enumerate}[itemsep =-2pt,label = (\roman{*})]
+		\item $\uline{\xi} \in \mathbb{R}^{d}\setminus \{0\}$ is a \textbf{good wave number} if there exists a neighborhood $\Omega$ of $\uline\xi$ and a finite number of real valued real analytic functions $\lambda_{1}(\xi) < \lambda_{2}(\xi) < \dotsm < \lambda_{m}(\xi)$ so that the spectrum of $\sum_{j =1}^{d}A_{j}\xi_{j}$ is $\{\lambda_{i}\}_{i = 1}^{m}$ for all $\xi \in \Omega$. We denote the set of all good wave numbers by $\mathcal{G}(L)$. 
+		\item The complementary set $\mathbb{R}^{d}\setminus \mathscr{G}(L)$ is called the set of \textbf{bad wave numbers}, and is denoted by $\mathcal{B}(L)$. 
+	\end{enumerate}
+\end{definition}
+Thus the significance of good and bad wave numbers is that in the former, the characteristic variety for $L$ contains exactly no intersecting sheets, while in the former, eigenvalues can cross so that the multiplicities also change. 
+
+\begin{example}[Good and Bad Wave Numbers]
+	As an example, consider the characteristic equation $(\tau^{2} - |\xi|^{2})(\tau - c\xi_{1}) = 0$, where $c \in \mathbb{R}$ is a constant. In particular, the characteristic variety for the operator consists of a cone and hyperplane with nontrivial intersection. \vspace{-0.2cm}
+	\begin{enumerate}[itemsep =-2pt,label = (\roman{*})]
+		\item ($|c| >1$) If $|c| > 1$, then the cone and hyperplane intersect in a conic set whose projection on the $\xi$ space is the set of bad wave numbers, 
+		\begin{equation*}
+			\mathcal{B}(L)\coloneqq \{\xi: (c^{2} - 1)\xi_{1} = \xi_{2}^{2} + \dotsm + \xi_{d}^{2}\}. 
+		\end{equation*}
+		\item ($|c| = 1$) If $|c| = 1$, then the cone and hyperplane intersect only along a line of tangency. 
+		\item ($|c| < 1$) If $|c| < 1$, the the cone and hyperplane only intersect at the origin. 
+	\end{enumerate}
+\end{example}
+
+If our symmetric hyperbolic operator $L$ has constant coefficient matrices and is of size $N \times N$, then the characteristic polynomial is of degree $N$, and thus has at most $N$ distinct solutions. This means that for each $\xi \in \mathbb{R}^{d}$, there exist at most $N$ points in the characteristic variety, and so there exist at most $N$ distinct hyperplanes in the variety. Let $0 \leq M \leq N$ denote the number of hyperplanes. We recall that we found the dispersion relations by looking for the roots of $\det(L_{1}(\tau, \xi)) = 0$. We can index the roots of this equation as follows. 
+
+\begin{definition}[Flat Parts and Curved Sheets]
+	Enumerate the roots of $\det(L_{1}(\tau,\xi))$ as follows: let $\mathcal{A}_{f} = \{1, \ldots, M\}$ denote the indices of the \textbf{flat parts} of the characteristic variety, and for each $\alpha \in \mathcal{A}_{f}$, let $\tau_{\alpha}(\xi) \coloneqq -\mathbf{v}_{\alpha} \cdot \xi$ (i.e., the flat parts correspond to roots that are linear in $\xi$, and thus the graph $\{(\tau_{\alpha}(\xi), \xi): \xi \in \mathbb{R}^{d}\}$ is a hyperplane through the origin in $\eta$-space; these correspond to nondispersive, pure transport modes for solutions $u$ to $Lu = 0$. Next for the et of all roots that are nonlinear in $\xi$, we do the following: for $g \in \mathcal{G}$ and $\xi \in \Omega_{g}$, we number the roots other than the $\{\tau_{\alpha}: \alpha \in \mathcal{A}\}$ in order $\tau_{g,1}(\xi) < \dotsm < \tau_{g, M(g)}(\xi)$; multiple roots are not repeated in this list. Let $\mathcal{A}_{c}$ denote the list of indices of the curved sheets: 
+	\begin{equation*}
+		\mathcal{A}_{c} \coloneqq \{(g, j): g \in \mathcal{G}, 1 \leq j \leq M(g)\}. 
+	\end{equation*}
+	Then $\mathcal{A} \coloneqq \mathcal{A}_{f} \cup \mathcal{A}_{c}$. For each $\alpha \in \mathcal{A}$, define the following spectral projection map 
+	\begin{equation*}
+		E_{\alpha}(\xi) \coloneqq 
+		\begin{cases}
+			\pi(-\mathbf{v}_{j} \cdot \xi, \xi), & \alpha \in \mathcal{A}_{f} \\
+			\pi(\tau_{\alpha}(\xi),\xi), & \alpha \in \mathcal{A}_{c} \text{ and } \xi \in \Omega_{g} \\
+			0 & \alpha \in \mathcal{A}_{c} \text{ and } \xi \notin \Omega_{g}. 
+		\end{cases}
+	\end{equation*}
+\end{definition}
+
+\paragraph{Large-Time Asymptotics}
+
 \newpage 
 \section{An Introduction to Einstein Vacuum Equations in Wave Coordinates} 
 In this section, we look at the \textit{Einstein vaccum equations}. In particular, this requires us to cover some initial definitions in geometry. Thus we start with some basic definitions from the theory of Lorentzian manifolds. 
@@ -3975,6 +4157,410 @@ Notice the following difference in the case between the existence and uniqueness
 	\frac{d}{dt}Y = Y^{2}, \qquad Y(0) = Y_{0} > 0, 
 \end{equation*}
 which has solutions that blow-up in finite-time! So a heuristic comparison tells us that it is not easy to preclude the existence of finite-time blow up solutions to the Euler equations in 3D. 
+
+\subsection{Stability of Stationary Solutions to the Euler Equation}
+
+In this subsection, we introduce the notion of \textit{stability} for stationary flow solutions to the Euler equation, and investigate some of the qualitative properties of such solutions. We first begin with an introduction of stability. 
+
+\subsubsection{Introduction to Stability} 
+
+The central question to keep in mind for this subsubsection is the following: given an evolution equation (like the Euler equations), does a small perturbation of the initial data produce effects that are ``uniformly small'' in time? In other words, are solutions to the Euler equations \textit{stable} under small initial perturbations? We begin with this type of analysis for ODEs. 
+
+We start our analysis with the following autonomous ODE, 
+\begin{equation}
+	\left\{
+	\begin{alignedat}{1}
+		\frac{d}{dt}x &= F(x), \\
+		x(0) &= x_{0}, 
+	\end{alignedat} 
+	\right.
+	\label{eq:aut_ODE}
+\end{equation} 
+where $F: \mathbb{R}^{n} \to \mathbb{R}^{n}$ is a $C^{1}$ vector field. Let $x(t,x)$ denote the solution to the above ODE. We make the following definitions. 
+
+\begin{definition}[Stationary/Equilibrium Point]
+	A point $x^{\ast}$ is said to be a \textbf{stationary} (\textbf{equilibrium}) point if for all $t > 0$, $x(t, x^{\ast}) = x^{\ast}$. 
+\end{definition}
+\begin{definition}[Critical Point of a Vector Field]
+	A point $x^{\ast}$ is said to be a \textbf{critical point} of a vector field $F$ if $F(x^{\ast}) = 0$. 
+\end{definition}  
+In fact, every stationary point of the solution $x$ to the ODE is a critical point of $F$, and vice-versa. To give an idea of stability, consider the following two vector fields given in Figure (). 
+
+\begin{figure}[h!]
+	\centering 
+	\begin{tikzpicture}
+		\draw[<->] (-10,0) -- (-4,0); \draw[<->] (-7,-3) -- (-7,3); 
+		\draw (-7,-3) node[anchor = north]{$\text{(a)}$}; 
+		\draw[<-,thick] (-5,0) arc[start angle = 0, end angle = -360, x radius = 2, y radius = 2];  
+		\draw[<-,thick] (-6,0) arc[start angle = 0, end angle = -360, x radius = 1, y radius = 1]; 
+		
+		
+		\draw[<->] (2,0) -- (8,0); \draw[>-<] (5,-3) -- (5,3); 
+		\draw (5,-3) node[anchor = north]{$\text{(b)}$}; 
+		\draw[->] (5.5,2.9) to[out = 280, in = 180, looseness = 1.8] (7.9,0.5);
+		\draw[->] (6, 2.9) to[out= 285, in = 175, looseness = 1.8] (7.9, 1);  
+		\draw[->] (4.5,2.9) to[out = 255, in = 0, looseness = 1.8] (2.1,0.5); 
+		\draw[->] (4,2.9) to[out = 250, in = 5,looseness = 1.8] (2.1,1); 
+		\draw[->] (4.5,-2.9) to[out = 105, in = 0, looseness = 1.8] (2.1,-0.5); 
+		\draw[->] (4,-2.9) to[out = 110, in = 5,looseness = 1.8] (2.1,-1); 
+	\end{tikzpicture}
+	\caption{Some examples of stationary points.} 
+	\label{fig:stabil}
+\end{figure}
+
+For both vector fields, the origin is a stationary/equilibrium point. But in the case of the first field, perturbing the initial start position by some small $\delta > 0$ distance keeps the trajectory $\epsilon$-close to the origin, while for the vector field on the right, any small perturbation of the initial data causes the trajectory to move away arbitrarily. Thus we now give a precise definition of \textit{stability}. 
+
+\begin{definition}[Stability of a Vector Field]
+	A critical point $x^{\ast}$ is said to be \textbf{stable} if for all $\epsilon > 0$, there exists a $\delta > 0$ depending only on $\epsilon$, such that the condition $|x_{0} - x^{\ast}|< \delta$ implies $\sup_{t \geq 0}|x(t, x_{0}) - x^{\ast}|< \epsilon$. If $x^{\ast}$ is not a stable critical point, it is said to be \textbf{unstable}. 
+\end{definition} 
+
+\begin{definition}[$h$-Stability]
+	Let $h: U \to \mathbb{R}^{n}$ be a continuous function such that $h(x^{\ast}) = 0$ and $h(x) \geq 0$, where $U$ is a neighborhood of a critical point $x^{\ast}$. Then $x^{\ast}$ is said to be \textbf{$h$-stable} if for all $\epsilon > 0$, there exists $\delta = \delta(\epsilon) > 0$ such that $h(x_{0}) <\delta \implies \sup_{t \geq 0}h(x(t,x_{0})) < \epsilon$. 
+\end{definition} 
+
+For example, the origin is an $h$-stable point for the vector field in Figure (\ref{fig:stabil}) for $h(x) = x_{2}$, but is not $h$-stable in the other coordinate. Under what conditions do vector fields have stable stationary points? To answer this question, we first consider the case where $F = A$ is a $2 \times 2$ matrix; let $\lambda_{1}$ and $\lambda_{2}$ be the two eigenvalues of $A$ (either both are real-valued or both are complex-valued). Then we have the following result. -\vspace{-1.5em}
+
+\begin{enumerate}[itemsep =-2pt,label = (\roman{*})]
+	\item \textsc{Real Eigenvalues}: 
+	\begin{enumerate}[itemsep =-2pt,label = (\arabic{*})]
+		\item $\lambda_{1},\lambda_{2} < 0$: stable node. 
+		\item $\lambda_{1}, \lambda_{2} > 0$: unstable node. 
+		\item $\lambda_{1} > 0$, $\lambda_{2} < 0$: hyperbolic point; unstable. 
+	\end{enumerate}
+	\item \textsc{Complex Eigenvalues} ($\lambda \pm i\omega$): 
+	\begin{enumerate}[itemsep =-2pt,label = (\arabic{*})]
+		\item $\lambda < 0$: attractive spiral. 
+		\item$\lambda > 0$: repulsive spiral. 
+		\item $\lambda = 0$: center; stable. 
+	\end{enumerate}
+\end{enumerate}
+To understand why this is the case, one has that $\dot{x} = Fx \implies x(t) = x_{0}e^{Fx}$. Then let $J$ denote the Jordan form of $F$ so that we can write $J = P^{-1}FP \iff F = PJP^{-1}$. Then we have $e^{tF} = Pe^{tJ}P^{-1}$. Then the matrix $e^{tJ}$ takes one of the following three forms: 
+\begin{equation*}
+	\begin{pmatrix} e^{t\lambda_{1}} & 0 \\ 0 & e^{t\lambda_{2}} \end{pmatrix} 
+	\qquad 
+	\begin{pmatrix} e^{t\lambda} & 0 \\ 0 & e^{t\lambda}\end{pmatrix} 
+	\qquad 
+	\begin{pmatrix} e^{t\lambda} & te^{t\lambda} \\ 0 & e^{\lambda t} \end{pmatrix}. 
+\end{equation*} 
+If the real part of all the eigenvalues is negative, then it follows that $e^{\operatorname{Re}(\lambda)t}$ decays faster than any polynomial factor so that we have stability. On the other hand, if at least one of the eigenvectors is positive, then $e^{\operatorname{Re}(\lambda)t}$ for this eigenvalue grows faster than any polynomial, so that we have instability. However, if all of the eigenvalues have real part zero, then the argument is a little unclear, and depends on other conditions on $F$. 
+
+\begin{definition}[Attractive Critical Point]
+	A critical point $x^{\ast}$ is said to be \textbf{attractive} if there exists a neighborhood $U$ of $x^{\ast}$ such that for all $x_{0} \in U$, $\lim_{t \to \infty}x(t, x_{0}) = x^{\ast}$; $U$ is called an \textbf{attractive basin}. 
+\end{definition} 
+
+\begin{definition}[Asymptotically Stable]
+	A critical point $x^{\ast}$ is called \textbf{asymptotically stable} if it is stable and attractive. 
+\end{definition} 
+
+But in general, $F$ is not necessarily a linear operator. However, even for nonlinear $F$, one can consider the linearized system and apply the same type of analysis as before. Without loss of generality, assume that the coordinate axes are fixed so that the critical point is identified with the origin; i.e., assume $F(0) = 0$. Then by means of Taylor's theorem, one has that 
+\begin{equation*}
+	F_{i}(x) = \sum_{j} \frac{\partial F_{i}}{\partial x_{j}}(0)x_{j} + R_{i}(x). 
+\end{equation*} 
+If we set $A_{ij} = (\partial F_{i}/\partial x_{j})(0)$, then we can write the ODE as 
+\begin{equation}
+	\frac{dx}{dt} = Ax + R(x), 
+	\label{eq:nlstab}
+\end{equation}
+where $R(x) = O(x^{2})$. Then we have the following theorem. 
+\begin{theorem}[Asymptotic Stability in the Nonlinear Case]
+	Consider the ODE above. Assume that all of the eigenvalues of $A$ have a negative real part. Then the origin is asymptotically stable. 
+\end{theorem} 
+\begin{remark}
+	The idea behind the theorem is the following. If the initial point is chosen in some small $\delta$-neighborhood of the origin such that the remainder term is initially small, and $A$ has eigenvalues with negative real part, then by the analysis above, the critical point for the linearized problem $\frac{dx}{dt} = Ax$ is asymptotically stable. This means that the orbits will converge towards the origin, as the nonlinear term $R(x)$ becomes less relevant. 
+\end{remark} 
+\begin{proof}[Proof of Theorem]
+	Assume that all of the eigenvalues of $A$ have a negative real part. Let $J$ be the Jordan normal form of $A$, such that $A = P^{-1}JP$. Then 
+	\begin{equation*}
+		|e^{tA}x| = |P^{-1}e^{tJ}Px| \leq |P^{-1}||P||e^{tJ}||x| \eqqcolon C|e^{tJ}||x|. 
+	\end{equation*} 
+	Thus it now suffices to show that $|e^{tJ}|$ is bounded in the desired way. Let $J = \operatorname{diag}(J_{1}, \ldots, J_{m})$, where $m \leq n$, and for each $j$, $J_{j}$ is the Jordan block of size $S_{j}$. By the triangle inequality, $$|e^{tJ}| \leq \sum_{j = 1}^{m}|e^{tJ_{j}}|.$$ Each $e^{tJ_{j}}$ is of the form $e^{\lambda_{j}t} \cdot \sum_{0}^{S_{j} - 1}\frac{t^{k}}{k!}N^{k}$, where $N$ is a nilpotent matrix and $\lambda_{j}$ is the eigenvalue corresponding to $J_{j}$. Since exponentials have faster decay rate than any polynomial in the limit $t \to \infty$, there exists some $\mu_{j} > 0$ small enough such that $$\abs{e^{\lambda_{j}t} \cdot \sum_{0}^{S_{j} - 1} \frac{t^{k}}{k!}N^{k}} \leq C_{j}e^{-\mu_{j} t}.$$ So then let $\mu = \min_{1 \leq j \leq m}\mu_{j}$, and let $C' = \max_{1 \leq j \leq m}C_{j}$. Then it follows that $\sum_{1}^{m}|e^{tJ_{j}}| \leq mC'e^{-\mu t}$. Thus absorbing the constants into $C$, we have that 
+	\begin{equation*}
+		|e^{tA}x|\leq Ce^{-\mu t}|x| 
+	\end{equation*}
+	for some $C, \mu$. Next, we have the integral equation, 
+	\begin{equation*}
+		x(t) = e^{At}x_{0} + \int_{0}^{t}e^{A(t - s)}R(x(s))\;ds. 
+	\end{equation*}
+	Then if $|x(t)| < 1$, we can bound the equation as follows: 
+	\begin{align*}
+		\begin{split}
+			|x(t)| &\leq Ce^{-\mu t}|x_{0}| + \int_{0}^{t}e^{A(t - s)}|R(x(s))|\;ds \\
+			&\leq Ce^{-\mu t}|x_{0}| + C_{1}\int_{0}^{t}e^{-\mu(t - s)}|x(s)|^{2}\;ds, 
+		\end{split} 
+	\end{align*} 
+	where $C_{1} = CM$ and $M$ is such that for $|x| < 1$, $|R(x)| \leq M|x|^{2}$. Now for $\alpha < 1$ (to be determined), set 
+	\begin{equation*}
+		T = \sup\{t: |x(t)| \leq \alpha\}, 
+	\end{equation*} 
+	and let 
+	\begin{equation*}
+		a = \sup_{0 \leq t \leq T}e^{(\mu/2)t}|x(t)|. 
+	\end{equation*} 
+	Using the bound on $|x(t)|$, we first have 
+	\begin{align*}
+		\begin{split} 
+		|e^{(\mu/2)t}x(t)| &\leq Ce^{-(\mu/2)t}|x_{0}| + C_{1}\int_{0}^{t}e^{(\mu/2)t}e^{-\mu(t - s)}|x(s)|^{2}\;ds \\
+		\implies 
+		a &\leq C|x_{0}| + C_{1}\sup_{0 \leq t \leq T}\int_{0}^{t}\left[e^{(\mu/2)t}|x(s)|\right]\cdot \left[e^{-\mu(t - s)}\right]|x(s)\;ds \\
+		&\leq C|x_{0}| + C_{1}\alpha a \sup_{0 \leq t \leq T}\int_{0}^{t}e^{-(\mu/2)(t - s)}\;ds \\
+		&\leq C|x_{0}| + \frac{2C_{1}\alpha a}{\mu}. 
+		\end{split} 
+	\end{align*} 
+	Now fix $\alpha = \frac{\mu}{4C_{1}}$. Then we obtain the inequality, 
+	\begin{equation*}
+		a \leq 2C|x_{0}| \leq \alpha/2 
+	\end{equation*} 
+	as long as $|x_{0}| \leq \frac{\alpha}{4C}$. But then this implies that $T = + \infty$, and so 
+	\begin{equation*}
+		|x(t)| \leq Ce^{-(\mu/2)t}\frac{\alpha}{2}, 
+	\end{equation*} 
+	for $|x_{0}|$ sufficiently small. Thus the proof concludes. 
+\end{proof} 
+
+On the contrary, we have the following result on instability. 
+
+\begin{theorem}[Instability under Positive Real Part of Eigenvalue]
+	Suppose that $A$ has an eigenvalue with a positive real part. Then the origin is unstable. 
+\end{theorem} 
+
+Thus there remains just one more case to consider, which is the case when all of the eigenvalues of $A$ have a vanishing real part. These cases are slightly trickier to analyze since the nonlinear terms could also play an important role (remember that until now, we have only analyzed the linearized ODE). However, for \textit{Hamiltonian} systems, stability is only achieved when all of the eigenvalues have real parts identically zero as we will now see. 
+
+\begin{definition}[Hamiltonian Systems]
+	\textbf{Hamiltonian systems} are evolution systems that are defined through a function $\mathcal{H}$, called the \textit{Hamiltonian}, for which the evolution is of the form 
+	\begin{equation*}
+		\frac{dp_{i}}{dt} = -\frac{\partial \mathcal{H}}{\partial q_{i}}, \qquad \frac{dq_{i}}{dt} = \frac{\partial \mathcal{H}}{\partial p_{i}}, 
+	\end{equation*} 
+	where $x = \{q_{1}, p_{1}, \ldots, q_{N}, p_{N}\} \in \mathbb{R}^{2N}$. 
+\end{definition} 
+In particular, for Hamiltonian systems, the divergence of the vector field vanishes identically, which means that the trace of the Jacobian matrix $A$ is zero. Therefore, the sum of all the eigenvalues is zero. Consequently, either all of the eigenvalues of $A$ have a zero real part, or there necessarily exists an eigenvalue with a positive real part (in the latter case, the theorem above applies so that the system is unstable). If all of the eigenvalues are imaginary, then nothing can be said automatically about the stability (as mentioned earlier). For example, consider the system with 
+\begin{equation*}
+	\frac{dx}{dt} = \frac{\partial \mathcal{H}}{\partial y} = x^{2} \qquad \frac{dy}{dt} = -\frac{\partial \mathcal{H}}{\partial x} = -2xy, 
+\end{equation*} 
+where $\mathcal{H} = x^{2}y$, and $(x, y) \in \mathbb{R}^{2}$. The linear part of the vector field is identically zero so that the origin is stable for linearized dynamics. On the other hand, integrating the system, one obtains 
+\begin{equation*}
+	x(t) = \frac{1}{x(0)^{-1} - t}, \qquad y(t) = (1 - tx(0))^{2}y(0), 
+\end{equation*}
+by which we observe that the origin is unstable. 
+
+However, we have the following ``relief'' theorem that states that even when our critical point is not stable, the linearized problem is still a good approximation. 
+
+\begin{theorem}[Approximations by Linearized Problems]
+	Suppose $y = y(t)$ is the solution of the linearized problem, $\dot{x}(t) = Ax$, and let $x = x(t)$ be the solution of the full problem $\dot{x}(t) = Ax + R(x)$, both with initial condition $x_{0}$. Given $T > 0$ and $\eta \in (0,1)$, there exists $\delta = \delta(n, T)$ such that if $|x_{0}| < \delta$, then $x(t)$ is defined in $[0,T]$ and $|x(t) - y(t)| < \delta^{1-n}$. 
+\end{theorem} 
+However, nonlinear stability can be had under certain conditions. We present those conditions now. 
+
+\begin{definition}[Lyapunov Function]
+	Any continuous positive function $L: \mathbb{R}^{n} \to \mathbb{R}$ that vanishes only at the critical point $x^{\ast}$ and is nonincreasing along the trajectories, i.e., 
+	\begin{equation*}
+		L(x(t_2)) \leq L(x(t_1)), \qquad \text{ for $t_{2} > t_{1}$}
+	\end{equation*}
+	is said to be a \textbf{Lyapunov function}. 
+\end{definition} 
+
+\begin{theorem}[Existence of Lyapunov Functions and Nonlinear Stability]
+	Suppose that for the nonlinear problem (\ref{eq:nlstab}), there exists a Lyapunov function. Then $x^{\ast}$ is stable (indeed, another name for stability is \textit{Lyapunov stability}). 
+\end{theorem} 
+\begin{proof}
+	Assume to the contrary that $x^{\ast}$ is unstable. By definition, there exists $\epsilon > 0$ and $t' > 0$ such that $|x(t') - x^{\ast}| = \epsilon$ for all $\delta > 0$ and $|x_{0} - x^{\ast}| \leq \delta$. In the domain $|x - x^{\ast}| = \epsilon$, since $L$ is continuous, $L$ has an absolute minimum $m > 0$. Since $L$ vanishes only at $x^{\ast}$, $m \neq 0$. By continuity, we can find $\delta$ so small such that $L(x) < m$ for $|x - x^{\ast}| < \delta$ since $L(x^{\ast})= 0$. But this means that $L$ cannot be nondecreasing along the trajectories, which contradicts the fact that $L$ is Lyapunov. Thus by contradiction, the proof concludes. 
+\end{proof} 
+\begin{corollary}[Dirichlet Theorem]
+	For a mechanical system, an equilibrium point $x^{\ast}$, which is a strict local minimum of the potential energy, is stable. 
+\end{corollary} 
+
+However, the important idea is that the theorem of Lyapunov does not immediately hold in the case of infinite-dimensional Banach spaces since the surface $|x - x^{\ast}| = \epsilon$ is no longer necessarily compact (i.e., the theorem no longer directly holds if $x(t)$ is contained in some infinite-dimensional function space like $L^{p}$). But we can modify the theorem as follows. 
+
+\begin{theorem}[Lyapunov Stability in Infinite-Dimensional Banach Spaces]
+	Consider the differential system (\ref{eq:aut_ODE}) in a Banach space $B$, and assume that $0$ is a critical point of $F$. Suppose there exists a Lyapunov function $L$ satisfying, in addition, the following inequalities:
+	\begin{equation*}
+		a(\norm{x}) \leq L(x) \leq b(\norm{x}), \qquad x \in B, \norm{\empspace} \text{ norm in $B$}, 
+	\end{equation*}
+	where $a$ and $b$ are two continuous, nondecreasing functions vanishing only at the origin. Then $0$ is stable. Moreover, if for a suitable positive constant $c$, 
+	\begin{equation*}
+		\frac{d}{dt}L(x(t)) \leq L(x(t)), 
+	\end{equation*} 
+	then $0$ is also asymptotically stable. 
+\end{theorem} 
+
+\subsubsection{Sufficient Condition for the Stability of Stationary Solutions} 
+
+Until now, we have been considering the stability of solutions to various ODE. In particular, we identified two ways of studying the (in)stability of solutions to an equation, namely by analyzing the linearized problem and examining the resulting eigenvalues, or by analyzing the nonlinear problem using a Lyapunov function. We recall that the Euler equations are a quasilinear hyperbolic infinite-dimensional Hamiltonian system, whose nonlinear terms play a crucial role in the underlying dynamics and evolution of the solution. Thus, we do need to consider the effects of the nonlinear terms for stability, which suggests that we take the Lyapunov function route. In particular, we will restrict our study of stability of solutions to the Euler equations to two-dimensional stationary flows as a helpful toy model (moreover, the three-dimensional case is significantly more complicated/generally unknown). 
+
+\paragraph{Irrotational Flows in Two Dimensions} 
+
+We have the following consequence of the conservation of the $L^{p}(\Omega)$ norm of the vorticity field. 
+
+\begin{theorem}[Stability of Irrotational Flows in Two Dimensions]
+	Let $\Omega$ be a regular domain in $\mathbb{R}^{2}$, and let $u^{\ast} = u^{\ast}(x)$ be an irrotational flow. Then $u^{\ast}$ is stable with respect to the $L^{p}(\Omega)$ norm of the vorticity field. 
+\end{theorem}
+\begin{proof}
+	Let $\Omega \subset \mathbb{R}^{2}$ be a regular domain in $\mathbb{R}^{2}$, and $u^{\ast} = u^{\ast}(x)$ an irrotational flow. This means that the vorticity field $\omega^{\ast}$ is identically zero. Let $\epsilon > 0$, choose $\delta = \epsilon$. Then whenever the initial vorticity, $\omega_{0}$ satisfies $\norm{\omega_{0} - \omega^{\ast}}_{L^{p}(\Omega)} < \delta$, we have 
+	\begin{equation*}
+		\norm{\omega_{0} - \omega^{\ast}}_{L^{p}(\Omega)} = \norm{\omega_{0}}_{L^{p}(\Omega)} = \norm{\omega(t)}_{L^{p}(\Omega)}, 
+	\end{equation*} 
+	where we used $L^{p}$ conservation of the vorticity field. Thus it follows that $u^{\ast}$ is stable with respect to the $L^{p}(\Omega)$ norm of the vorticity field. 
+\end{proof} 
+
+
+A reasonable question to ask is if $u^{\ast}$ is stable under any other norm. For instance, the stability given above does not take into consideration the total energy of the solution. The reasoning is due to the following result.   
+\begin{prop}[Irrotational Stationary Solutions in Two Dimensions]
+	Let $u$ be a nontrivial, stationary, irrotational solution of the Euler equations in the domain $\Omega = \mathbb{R}^{2}$. Then $u$ has infinite energy. 
+\end{prop} 
+\begin{proof}
+	We will prove the contrapositive of the statement; i.e., assume that $u$ has finite energy, $E(t) < \infty$ for all $t \geq 0$. Since $u$ is divergence-free and curl-free, the component functions of $u$ are harmonic functions on $\mathbb{R}^{2}$. For each $j = 1, 2$, the mean-value formula for harmonic functions implies that for every $R > 0$, 
+	\begin{equation*}
+		|u_{j}(x_{0})| \leq \frac{1}{\pi R^{2}}\int_{B_{R}(x_{0})}\abs{u_{j}(x)}\;dx \leq \frac{1}{\sqrt{\pi}R}\cdot \left(\int_{\mathbb{R}^{2}}|u_{j}(x)|^{2}\;dx\right)^{1/2} = \frac{\sqrt{2E}}{\sqrt{\pi}R}. 
+	\end{equation*}
+	Taking the limit $R \to \infty$ shows that $u_{j}(x_{0}) = 0$. Since $x_{0}$ was arbitrary, $u_{j} \equiv 0$. But this implies that $u \equiv 0$. Thus by the contrapositive, if $u \not\equiv 0$, then $E$ is infinite. Note that for arbitrary unbounded domains, the geometry of the boundary influences the particular veracity of the claim. 
+\end{proof} 
+
+\paragraph{Stability of Rotational FLows} 
+
+Now we turn to the issue of stability of rotational flows in two dimensions; our goal is to answer these questions in the case of a channel with period boundary conditions. But before we do so, we present some general stability criteria of Arnold.
+
+\begin{theorem}[Arnold I]
+	Let $\Omega$ be a bounded regular domain with smooth boundaries $\{\Gamma_{i}\}_{i = 0}^{n}$ in $\mathbb{R}^{2}$. Let $u^{\ast}: D \to \mathbb{R}^{2}$, $u^{\ast} \in C^{3}(\Omega)$ be a stationary solution to the Euler equation. Suppose that there exist two positive constants $c_{1}$ and $c_{2}$ such that 
+	\begin{equation*}
+		c_{1} \leq - \frac{u^{\ast}}{\nabla^{\perp}\omega^{\ast}}\leq c_{2}, 
+	\end{equation*}
+	where $\omega^{\ast} = \nabla \times u^{\ast}$. Then $u^{\ast}$ is stable in the norm $\norm{u}_{L^{2}} + \norm{\nabla \times u}_{L^{2}}$. More precisely, for all $\epsilon > 0$, there exists $\delta = \delta(\epsilon) > 0$ such that 
+	\begin{equation*}
+		\omega_{0} \in L^{\infty}(\Omega) \qquad \text{ and } \qquad \norm{u_{0} - u^{\ast}}_{L^{2}(\Omega)} + \norm{\omega_{0} - \omega^{\ast}}_{L^{2}(\Omega)} < \delta 
+	\end{equation*} 
+	implies 
+	\begin{equation*}
+		\norm{u_{t} - u^{\ast}}_{L^{2}(\Omega)} + \norm{\omega_{t} - \omega^{\ast}}_{L^{2}(\Omega)} < \epsilon. 
+	\end{equation*} 
+\end{theorem}
+\begin{remark}
+	Since $u^{\ast}$ and $\nabla \omega^{\ast}$ are orthogonal, it follows that $\nabla^{\perp}\omega^{\ast}$ and $u^{\ast}$ are collinear so that the ratio in the condition above makes sense. 
+\end{remark} 
+\begin{remark}
+	What is the main idea/reasoning behind this argument? Suppose $u^{\ast}$ is some stationary solution to the Euler equations in $\mathbb{R}^{2}$. To show that $u^{\ast}$ is stable, we need to show that if we consider some small perturbed trajectory $u_{t}$, then the difference between the two solutions is small in some (a priori, not determined) norm. Thus the idea is that, as in the case of the nonlinear stability analysis of ODEs, is to see if we can construct some type of Lyapunov function argument. If we can construct some type of Lyapunov-like function, show that $u^{\ast}$ is a critical point of this function, and determine conditions under which the second variation $\delta^{2}H$ is positive-definite, and without loss of generality vanishes at $u^{\ast}$, then the small variation of $H$ converts into a bound on the norm of the perturbation under some norm. Thus, we need to construct a Lyapunov-type function. This is where our proof begins. 
+\end{remark}
+\begin{proof}
+	Generally speaking, when constructing a Lyapunov-type function for our physical system, it is advantageous to take into consideration the symmetries of our system. We know that the kinetic energy is always conserved for stationary solutions to the Euler equations. Moreover, any integral of the form $\int_{\Omega}\phi(\omega)$ is conserved. Finally, Stokes' circulation theorem tells us that around any boundary $\Gamma_{i}$, $\oint_{\Gamma_{i}}u\cdot d\ell$ is conserved. Thus, we consider a function of the form 
+	\begin{equation*}
+		H(u) = \frac{1}{2}\int_{\Omega}u^{2} + \int_{\Omega}\phi(\omega) + \sum_{i = 0}^{n}a_{i}\oint_{\Gamma_{i}}u \cdot d\ell. 
+	\end{equation*}
+	Here we have not yet specified what the function $\phi$ is, or what the constants $a_{i}$ are. To choose these, the idea is that we want to consider a perturbation $u_{t} = u^{\ast} + \ti{u}$ of the stationary solution $u^{\ast}$. Then the Taylor series development for $H$ gives, 
+	\begin{equation*}
+		H(\ti{u}) = H(u^{\ast}) + \delta H(u^{\ast})[\ti{u}] + \frac{1}{2}\delta^{2}H(u^{\ast})[\ti{u}, \ti{u}] + \dotsm. 
+	\end{equation*} 
+	Without loss of generality, we can choose $H(u^\ast) = 0$. Next, we want the first variation to be zero. Luckily, we can compute the first variation of $H$: 
+	\begin{equation*}
+		\delta H(u^{\ast}) = \int_{\Omega}u^{\ast}\delta u + \int_{\Omega}\phi'(\omega^{\ast})\delta \omega + \sum_{i = 0}^{n}a_{i}\oint_{\Gamma_{i}}\delta u \cdot d\ell, 
+	\end{equation*} 
+	where $\delta u$ is a divergence-free arbitrary variation and $\delta \omega = \nabla \times \delta u$. Then we have the following relation: 
+	\begin{equation*}
+		\phi'(\omega^{\ast})\delta \omega = \nabla \times (\phi''(\omega^{\ast})\delta u) + \phi''(\omega^{\ast})\nabla^{\perp}\omega^{\ast}\cdot \delta u. 
+	\end{equation*}
+	Substituting this relation back into the first variation formula, we have that $\delta H(u^{\ast}) = 0$ iff 
+	\begin{align*}
+		\begin{split}
+			u^{\ast} &= -\phi''(\omega^{\ast})\nabla^{\perp}\omega^{\ast}, \\
+			a_{i}\oint_{\Gamma_{i}}\delta u \cdot d\ell &= \oint_{\Gamma_{i}}\phi'(\omega^{\ast})\delta u \cdot d\ell. 
+		\end{split} 
+	\end{align*} 
+	While we skip the details, the idea is that we can find $a_{i}$ and $\phi$ that satisfy the above conditions. Next, taking the second variation formula, we obtain 
+	\begin{equation*}
+		\delta^{2}H(u^{\ast}) = \int_{\Omega}(\delta^{2}u) + \int_{\Omega}\phi''(\omega^{\ast})(\delta^{2}\omega). 
+	\end{equation*} 
+	Here, the idea is that as long as the inequality from the hypothesis is satisfied, then the second variation is positive. Thus, $H$ has a minimum in $u^{\ast}$ which is stable under the desired norm. To make this portion of the argument more precise, we note that when the inequality from the hypotheses is satisfied, one has that 
+	\begin{equation*}
+		0 < c_{1} \leq \phi''(\omega^{\ast}) \leq c_{2} < \infty. 
+	\end{equation*} 
+	Extend $\phi$ in $\mathbb{R}$, outside the range of $\omega^{\ast}$ smoothly such that the above estimate is still satisfied. 
+\end{proof}
+
+\begin{example}[Sufficient Conditions for Stability; Periodic Channel]
+	Now consider stationary rotational flows to the Euler equations on a perioidic channel $\Omega$ whose domain is given by $D = [0,L] \times [-A, A]$, periodic boundary condition along the line $x = L$ (i.e., for all $x_{2} \in [-A,A]$, $(0, x_{2}) = (L, x_{2})$). We suppose that the stationary  solution has the form $u^{\ast} = (u_{1}, 0)$, $u_{1} = u_{1}(x_{2})$ and $\omega^{\ast} = -\partial_{2}u_{1}$. We want to apply the above theorem to extract a stability property for our solution. The bound from the theorem above is modified to read, there exists some $0 \leq c_{1}, c_{2} < \infty$ such that 
+	\begin{equation*}
+		0 < c_{1} \leq \frac{u_{1}}{u''_{1}} \leq c_{2}. 
+	\end{equation*}
+	Without loss of generality, we can always choose a reference frame so that $u_{1}$ is positive. Thus the stability condition is satisfied iff $u''_{1}$ is strictly positive. Thus as long as we do not have an inflection point, then we will have stability. However, there are some cases in which we might actually have stability even in the presence of a unique inflection point. 
+\end{example} 
+
+In the theorem above, we have been assuming that $H$ has a minimum at $u^{\ast}$. But it is also possible that $H$ actually has a maximum at this point (in which case $u^{\ast}/(\nabla^{\perp}\omega^\ast)$ is negative). Luckily, the following theorem provides some additional conditions. 
+
+\begin{theorem}[Arnold II]
+		Under the same hypotheses as above, let $c_{1}$ and $c_{2}$ be two constants for which 
+	\begin{equation*}
+		0 < c_{1} \leq \frac{u^{\ast}}{\nabla^{\perp}\omega^{\ast}} \leq c_{2} < \infty. 
+	\end{equation*} 	
+	Then $u^{\ast}$ is stable in the above norm provided that the inequality 
+	\begin{equation*}
+		\norm{\nabla \varphi}_{L^{2}(\Omega)}^{2} \leq \alpha \norm{\Delta \varphi}_{L^{2}(\Omega)}^{2} 
+	\end{equation*} 
+	is satisfied for all $\varphi \in C^{2}(\Omega)$ with $c_{1} > \alpha > 0$. 
+\end{theorem} 
+The important point is that $\alpha$ depends on the form and size of $\Omega$. 
+
+\begin{example}[Sufficient Conditions for Stability; Periodic Channel]
+	Consider a stationary rotational flow to the Euler equations in the same periodic channel $\Omega$ as used in the example from above. This time, give $u^{\ast}$ an explicit representation in the form of $u^{\ast} = (\sin(x_{2}), 0)$. Then we compute, $u^{\ast}/(u^{\ast})'' = -1$ so that we need to use the Arnold's second stability criterion. Thus it suffices to see whether the condition $\norm{\nabla \varphi}_{L^{2}} \lesssim \norm{\Delta \varphi}_{L^{2}}^{2}$ is satisfied. Taking the Fourier transform of both sides (assuming that the inequality is satisfied), we note that the condition is not satisfied if $L > 2\pi$ and satisfied when $L \leq 2\pi$.
+\end{example} 
+
+\subsubsection{Stability in the Presence of Symmetry}
+
+From the first section, we have seen that the presence of various symmetries for the system gives rise to additional conservation laws. Thus, in this section, we will investigate whether these conservation laws can give us ``better'' Lypapunov functions, and thus improved stability results. We consider the following examples: 
+\begin{example}[Additional Conservation Laws and Lyapunov Functions]
+	$ $\newline \vspace{-0.5cm} 
+	\begin{enumerate}[itemsep =-2pt,label = (\roman{*})]
+		\item Consider the translationally invariant periodic channel domain, $\Omega = [0,L] \times [-A, A]$. Then the ordinate of the center of vorticity, 
+		\begin{equation*}
+			M_{2} = \int_{\Omega}x_{2}\omega(x_{1}, x_{2})\;dx_{1}dx_{2} 
+		\end{equation*} 
+		is conserved. This means that as our Lyapunov function, we can choose 
+		\begin{equation*}
+			H(u) = \frac{1}{2}\int_{\Omega}u^{2} + \int_{\Omega}\phi(\omega) + a_{1}\int_{0}^{L}u(x_{1}, A)\;dx_{1} + a_{2}\int_{0}^{L}u(x_{1},-A)\;dx_{1} + \lambda \int_{\Omega}x_{2}\omega(x_{1}, x_{2})\;dx_{1}dx_{2}, 
+		\end{equation*} 
+		where $a_{1}, a_{2}, \lambda$ are real parameters, and $\phi$ is a measurable function. Replicating the proof of the stability from before, we see that $u^{\ast}$, a stationary solution of the Euler equations in $\Omega$, is stable under the $\norm{u}_{L^{2}} + \norm{\omega}_{L^{2}}$ norm if there exists constants $0 < c_{1} \leq c_{2} < \infty$ such that 
+		\begin{equation*}
+			0 < c_{1} \leq -\frac{u^{\ast} + \lambda}{\nabla^{\perp}\omega^{\ast}} \leq c_{2} < \infty. 
+		\end{equation*}
+		\item Consider the rotationally invariant domain of the form 
+		\begin{equation*}
+			\Omega = \{x \in \mathbb{R}^{2}: 0 \leq r_{1} < |x| < r_{2} < \infty\}. 
+		\end{equation*} 
+		Then the moment of inertia of the system, 
+		\begin{equation*}
+			I = \int_{\Omega}x^{2}\omega(x)\;dx 
+		\end{equation*} 
+		is a conserved system. This means that we seek a Lyapunov function of the form 
+		\begin{equation*}
+			H(u) = \frac{1}{2}\int_{\Omega}u^{2} + \int_{\Omega}\phi(\omega) + \lambda \int_{\Omega}x^{2}\omega(x)\;dx + \sum_{i = 1}^{2}a_{i}\oint_{C_{i}}u \cdot d\ell, 
+		\end{equation*}
+		where $C_{i} = \partial B_{r_{i}}(0)$, and $a_{i}, \lambda_{i}$ are real parameters. We also assumed that the stationary solution, $u^{\ast}$ is of the form 
+		\begin{equation*}
+			u^{\ast} = f(|x|)e \coloneqq f(|x|)\frac{x^{\perp}}{|x|}; 
+		\end{equation*}
+		not that this just means that $u^{\ast}$ is radial and points along the $\hat{\theta}$ direction. Then replicating the proof of the theorem in the previous section, we see that $u^{\ast}$ is stationary if there exist constants $0 < c_{1} \leq c_{2} < \infty$ such that 
+		\begin{equation*}
+			0 < c_{1} \leq -\frac{u^{\ast} + \lambda |x|e}{\nabla^{\perp}\omega^{\ast}} \leq c_{2} < \infty. 
+		\end{equation*}
+	\end{enumerate}
+\end{example} 
+
+Here $\lambda$ just denotes a rigid angular velocity. For the specific form of $u^{\ast}$ we assumed, the above condition becomes 
+\begin{equation*}
+	0 < c_{1} \leq -\frac{f + \lambda r}{-\partial_{r}(f/r + f')} \leq c_{2} < \infty, 
+\end{equation*} 
+where for the denominator, we used the fact that the third component of the curl operator in polar coordinates is given by $(1/r)(\partial_{r}(ru_{\theta}) - \partial_{\theta}u_{r})$. Let $F = F(r)$ denote the vorticity field. Then the above condition is equivalent to requiring, 
+\begin{equation*}
+	0 < c_{1} \leq \frac{(-1/r)\int_{r_{1}}^{r}Fr\;dr + \lambda r}{-F'} \leq c_{2} < \infty. 
+\end{equation*}
+
+
+\paragraph{Unbounded Domains} 
+
+Consider a spherically symmetric, unbounded domain 
+\begin{equation*}
+	\Omega = \{x \in\mathbb{R}^{2}: 0 \leq r_{1} < |x| < \infty\}. 
+\end{equation*}
+Further assume that the solution is spherically symmetric of the form $f(r)\hat{\theta} = f(|x|)(x^{\perp}/|x|)$. Let $F = F(r)$ denote the vorticity of the fluid. We are interested in analyzing the condition for stability we derived directly above. We first compute, 
+\begin{equation*}
+\abs{\frac{1}{r}\int_{r_{1}}^{r}Fr'\;dr'} \leq \frac{1}{r}\left(\int_{r_{1}}^{r}r^{2}\;dr\right)^{\frac{1}{2}} \cdot \left(\int_{r_{1}}^{r}F^{2}\;dr'\right)^{1/2} = \frac{\sqrt{(r^{2} - r_{1}^{2})/2}}{r} \cdot \norm{\omega^{\ast}}_{L^{2}}. 
+\end{equation*}
+
 \newpage 
 
 \newpage 
